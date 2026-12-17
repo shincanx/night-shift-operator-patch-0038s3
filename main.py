@@ -17,9 +17,11 @@ def main() -> None:
     data = source.read_bytes()
     if not data.startswith(PNG_SIGNATURE):
         raise ValueError("patch.png is not a PNG file")
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.png").write_bytes(data)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    out_path = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"), "entry.png")
+    with open(out_path, "wb") as fh:
+        fh.write(data)
 
 
 if __name__ == "__main__":
